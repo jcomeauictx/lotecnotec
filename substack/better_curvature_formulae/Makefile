@@ -2,4 +2,4 @@ all: compare.png
 %: %.ps
 	gs -dNOSAFER -- $< 1
 %.png: %.ps
-	convert $< $@
+	gs -q -dNOSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -sOutputFile=$@ -- $< 1
