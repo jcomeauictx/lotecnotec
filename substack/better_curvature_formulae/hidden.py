@@ -3,7 +3,7 @@
 calculate height hidden by curve
 '''
 import sys, os, logging  # pylint: disable=multiple-imports
-from math import sqrt, cos, acos
+from math import sqrt, cos, acos, pi, inf
 
 # "standard" values from metabunk's calculator
 RADIUS = 3959  # standard value for earth's radius
@@ -26,6 +26,9 @@ def hidden(distance, height=None, radius=RADIUS, formula='parabolic'):
 
     formula='spherical' uses metabunk.com's trigonometric calculation of
     hidden height: r(r+h)/(r*cos(theta)+sqrt(h(2r+h))*sin(theta))-r
+
+    >>> spherical(8000)
+    inf
     '''
     logging.debug('calculating hidden height using %s formula', formula)
     distance = float(distance)  # in case string passed in from shell
@@ -51,6 +54,8 @@ def hidden(distance, height=None, radius=RADIUS, formula='parabolic'):
         # reduces to r/cos(theta-alpha)-r; theta is the angle subtended
         # by distance, assumed point to point on a smooth globe
         theta = distance / radius
+        if theta - alpha >= pi / 2:
+            return inf  # a quarter globe past the horizon, no height shows
         obscured = radius / cos(theta - alpha) - radius
     return obscured * FEET_PER_MILE  # back to feet for result
 
