@@ -1,4 +1,4 @@
-SERVER := $(shell basename $(PWD))
+SERVER := $(notdir $(CURDIR))
 DOCROOT := /var/www/$(SERVER)
 DRYRUN ?= --dry-run
 
