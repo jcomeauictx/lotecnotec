@@ -12,7 +12,8 @@
  10 dict begin
  /height exch feet def
  /x currentpoint pop def  % get X coordinate
- showstack clear
+ (xkcdman stack: ) =only showstack
+ (xkcdman local dict: ) =only currentdict ===
 } bind def
 {ARGUMENTS} stopped {[]} if {0 get} stopped {0} if cvi 0 gt
  {
