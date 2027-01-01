@@ -1,4 +1,7 @@
 %!ps-nonconforming
+/showstack {count array astore aload ==} bind def
+/inches {72 mul} bind def
+/feet {72 12 mul mul} bind def
 /alpha { % r --
  currentpoint 3 -1 roll  % x y r
  dup 3 index add  % x y r x+r
@@ -6,11 +9,16 @@
  0 360 arc
 } def
 /xkcdman { % --  % stickman with spyglass
-}
+ 10 dict begin
+ /height exch feet def
+ /x currentpoint pop def  % get X coordinate
+ showstack clear
+} bind def
 {ARGUMENTS} stopped {[]} if {0 get} stopped {0} if cvi 0 gt
  {
   currentpagedevice /PageSize get aload pop /height exch def /width exch def
   width 2 div height 2 div moveto currentpoint translate
+  5 xkcdman
   100 alpha stroke
   showpage
  }
