@@ -2,15 +2,17 @@
 /showstack {count array astore aload ==} bind def
 /inches {72 mul} bind def
 /feet {72 12 mul mul} bind def
+/miles {72 12 5280 mul mul mul} bind def
+/earthradius 3959 miles def
 /alpha { % r --
  currentpoint 3 -1 roll  % x y r
  dup 3 index add  % x y r x+r
  2 index moveto  % move right, to center+r
  0 360 arc
 } def
-/xkcdman { % --  % stickman with spyglass
+/xkcdman {  % size --  % stickman with spyglass
  10 dict begin
- /height exch feet def
+ /height exch def
  /x currentpoint pop def  % get X coordinate
  (xkcdman stack: ) =only showstack
  (xkcdman local dict: ) =only currentdict ===
@@ -19,8 +21,9 @@
  {
   currentpagedevice /PageSize get aload pop /height exch def /width exch def
   width 2 div height 2 div moveto currentpoint translate
-  5 xkcdman
-  100 alpha stroke
+  1 earthradius 4 mul div dup scale  % scale to inverse of twice earth diameter
+  5 feet xkcdman
+  earthradius alpha stroke
   showpage
  }
  {(alpha.ps loaded) =}
